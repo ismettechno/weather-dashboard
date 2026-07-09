@@ -70,3 +70,6 @@ The OpenWeather response is mapped into a smaller Weather type before being used
 
 localStorage is used to keep the selected weather cards after page refresh and to reduce unnecessary API calls.
 
+Notes
+
+The project focuses on a working and well-structured implementation rather than complex extra features.
