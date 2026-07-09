@@ -34,15 +34,25 @@ Install dependencies:
 
 ```bash
 npm install
+```
 
-Create a .env.local file in the project root:
+Create a `.env.local` file:
+
+```env
 NEXT_PUBLIC_OPENWEATHER_API_KEY=YOUR_API_KEY
+```
 
 Run the development server:
-npm run dev
 
-Open the application:
+```bash
+npm run dev
+```
+
+Open:
+
+```text
 http://localhost:3000
+```
 
 Project Structure
 src/
