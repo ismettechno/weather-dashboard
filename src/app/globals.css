@@ -59,6 +59,17 @@ body {
     margin-bottom: 15px;
 }
 
+.weather-card img {
+    width: 60px;
+    height: 60px;
+}
+
+.weather-card button {
+    margin-top: 5px;
+}
+
+
+
 @media (max-width: 600px) {
     .dashboard {
         margin: 20px auto;

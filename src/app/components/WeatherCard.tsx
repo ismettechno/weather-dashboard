@@ -17,7 +17,11 @@ export default function WeatherCards(
             <p>Description: {weather.description}</p>
             <p>Humidity: {weather.humidity}%</p>
             <p>Wind: {weather.windSpeed} m/s</p>
-          <button onClick={() => onRemove(weather.city) }>Remove</button>
+            <img className="weather-icon"
+                src={`https://openweathermap.org/img/wn/${weather.icon}@2x.png`}
+                alt={weather.description}
+            />
+          <button className="remove-button" onClick={() => onRemove(weather.city) }>Remove</button>
        </div>
      );
 
