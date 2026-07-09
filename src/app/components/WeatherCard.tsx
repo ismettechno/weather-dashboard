@@ -10,7 +10,7 @@ export default function WeatherCards(
 )
 {
      return (
-       <div>
+       <div className="weather-card">
           <h3>{weather.city}</h3>
             
             <p>Temperature: {Math.round(weather.temperature)}°C</p>

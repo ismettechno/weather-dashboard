@@ -80,8 +80,8 @@ export default function WeatherDashboard(){
 
    
     return (
-        <div>
-           <h1> Weather Dashboard</h1>
+        <div className="dashboard">
+           <h1 className="dashboard-title"> Weather Dashboard</h1>
            <SearchBar
               city={city}
               onCityChange={setCity}
@@ -89,7 +89,7 @@ export default function WeatherDashboard(){
               loading={loading}
            />
 
-           {error && <p>{error}</p> }
+           {error && <p className="error-message">{error}</p> }
 
           {
             weathers.length === 0 ? (
