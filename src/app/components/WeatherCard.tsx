@@ -1,19 +1,19 @@
 import { Weather } from "../types/Weather";
 
-type WeatherCardsProps = {
+type WeatherCardProps = {
    weather : Weather;
    onRemove: (city : string) => void;
 };
 
-export default function WeatherCards(
-  { weather, onRemove } : WeatherCardsProps
+export default function WeatherCard(
+  { weather, onRemove } : WeatherCardProps
 )
 {
      return (
        <div className="weather-card">
           <h3>{weather.city}</h3>
             
-            <p>Temperature: {Math.round(weather.temperature)}°C</p>
+            <p>Temperature: {weather.temperature}°C</p>
             <p>Description: {weather.description}</p>
             <p>Humidity: {weather.humidity}%</p>
             <p>Wind: {weather.windSpeed} m/s</p>

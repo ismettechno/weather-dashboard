@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import SearchBar from "./SearchBar";
-import WeatherCards from "./WeatherCard";
-import { getWheather } from "../services/weatherApi";
+import WeatherCard from "./WeatherCard";
+import { getWeather } from "../services/weatherApi";
 import { Weather } from "../types/Weather";
 
 export default function WeatherDashboard(){
@@ -13,8 +13,7 @@ export default function WeatherDashboard(){
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
-    useEffect( () =>
-        {
+    useEffect( () => {
           const savedWeathers = localStorage.getItem("weathers");
      
           if (savedWeathers)
@@ -24,10 +23,10 @@ export default function WeatherDashboard(){
         }, []
     );
 
-    useEffect( () =>
-        {
-            localStorage.setItem("weathers", JSON.stringify(weathers))
-        }, [weathers]
+    useEffect( () => {
+            localStorage.setItem("weathers", JSON.stringify(weathers));
+        }
+        , [weathers]
     );
 
 
@@ -51,13 +50,12 @@ export default function WeatherDashboard(){
 
         try{
           setLoading(true);  
-          const _weather=await getWheather(trimmedCity);
-          setWeathers([...weathers, _weather]);
-          setCity("")
-          console.log(_weather);
+          const weather=await getWeather(trimmedCity);
+          setWeathers([...weathers, weather]);
+          setCity("");
         }
         catch{
-            setError("city not found");
+            setError("City not found");
         }
         finally
         {
@@ -68,7 +66,7 @@ export default function WeatherDashboard(){
 
     function handleRemoveCity(cityToRemove: string)
     {
-        //alert(cityToRemove);
+
        setWeathers(weathers.filter(weather => weather.city !== cityToRemove));
 
        setError("");
@@ -96,21 +94,17 @@ export default function WeatherDashboard(){
                <p>No cities added yet. Search for a city to get started</p>
             ) :
             (
-               <ul>
+               <div>
                    {
-                      weathers.map( weather => 
-                          //<li key={city}>{city} <button onClick={() => handleRemoveCity(city)}>Remove</button> </li>
-
-                         <WeatherCards
+                      weathers.map( weather =>  
+                         <WeatherCard
                              key={weather.city} 
                              weather={weather}  
                              onRemove={handleRemoveCity}                       
                          />
-
-
-                       )
+                      )
                    }
-               </ul>
+               </div>
             )
           }
 

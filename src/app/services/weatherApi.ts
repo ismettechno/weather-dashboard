@@ -1,5 +1,5 @@
-export async function getWheather(city : string){
-     console.log("API called :", city);
+export async function getWeather(city : string){
+    
 
      const apiKey= process.env.NEXT_PUBLIC_OPENWEATHER_API_KEY;
     
@@ -12,7 +12,7 @@ export async function getWheather(city : string){
     }
 
     const data = await response.json();
-    console.log(data);
+
 
     return {
       city: data.name,
