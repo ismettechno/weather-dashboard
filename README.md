@@ -73,7 +73,7 @@ src/
 ```
 
 
-    ## Approach
+## Approach
 
 The main state is managed in **WeatherDashboard**.
 
