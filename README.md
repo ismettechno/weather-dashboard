@@ -54,32 +54,33 @@ Open:
 http://localhost:3000
 ```
 
-Project Structure
+## Project Structure
+
+```text
 src/
-  app/
-    components/
-      SearchBar.tsx
-      WeatherCard.tsx
-      WeatherDashboard.tsx
-    services/
-      weatherApi.ts
-    types/
-      Weather.ts
-    page.tsx
-    layout.tsx
-    globals.css
+└── app/
+    ├── components/
+    │   ├── SearchBar.tsx
+    │   ├── WeatherCard.tsx
+    │   └── WeatherDashboard.tsx
+    ├── services/
+    │   └── weatherApi.ts
+    ├── types/
+    │   └── Weather.ts
+    ├── page.tsx
+    ├── layout.tsx
+    └── globals.css
+```
 
 
-    Approach
+    ## Approach
 
-The main state is managed in WeatherDashboard. Child components receive data and callback functions through props.
+The main state is managed in **WeatherDashboard**.
 
-The API logic is kept in weatherApi.ts so UI components do not directly depend on the OpenWeather API details.
+Child components receive data and callback functions through props.
 
-The OpenWeather response is mapped into a smaller Weather type before being used by the UI.
+The API logic is kept in `weatherApi.ts` so UI components do not directly depend on the OpenWeather API.
 
-localStorage is used to keep the selected weather cards after page refresh and to reduce unnecessary API calls.
+The OpenWeather response is mapped into a smaller `Weather` type before being used by the UI.
 
-Notes
-
-The project focuses on a working and well-structured implementation rather than complex extra features.
+`localStorage` is used to keep the selected weather cards after page refresh and reduce unnecessary API calls.
