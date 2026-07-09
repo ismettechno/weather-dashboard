@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Weather Dashboard
+
+A simple weather dashboard built with Next.js, React and TypeScript.
+
+The application allows users to search for cities, add them to a dashboard, view current weather information and remove cities when they are no longer needed.
+
+## Features
+
+- Search weather by city name
+- Add multiple cities to the dashboard
+- Remove cities from the dashboard
+- Prevent duplicate cities
+- Display current temperature
+- Display weather description
+- Display humidity and wind speed
+- Display weather icons from OpenWeather
+- Show loading state while fetching data
+- Show error messages for invalid cities
+- Save selected weather data in localStorage
+- Responsive layout for desktop and mobile
+
+## Technologies
+
+- Next.js
+- React
+- TypeScript
+- CSS3
+- OpenWeather API
+- localStorage
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
 
 ```bash
+npm install
+
+Create a .env.local file in the project root:
+NEXT_PUBLIC_OPENWEATHER_API_KEY=YOUR_API_KEY
+
+Run the development server:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the application:
+http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Project Structure
+src/
+  app/
+    components/
+      SearchBar.tsx
+      WeatherCard.tsx
+      WeatherDashboard.tsx
+    services/
+      weatherApi.ts
+    types/
+      Weather.ts
+    page.tsx
+    layout.tsx
+    globals.css
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+    Approach
 
-To learn more about Next.js, take a look at the following resources:
+The main state is managed in WeatherDashboard. Child components receive data and callback functions through props.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The API logic is kept in weatherApi.ts so UI components do not directly depend on the OpenWeather API details.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The OpenWeather response is mapped into a smaller Weather type before being used by the UI.
 
-## Deploy on Vercel
+localStorage is used to keep the selected weather cards after page refresh and to reduce unnecessary API calls.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
